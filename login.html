@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Studio47</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="container flex-center" style="min-height: 100vh;">
+        <div class="glass-panel animate-fade-in" style="width: 100%; max-width: 400px; padding: 2.5rem;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div class="logo" onclick="window.location.href='index.html'"
+                    style="cursor: pointer; text-align: center; margin-bottom: 2rem;">
+                    <img src="assets/images/logo.svg" alt="Studio47 Logo" style="height: 50px; width: auto;">
+                </div>
+                <p style="color: var(--color-text-tertiary); margin-top: 0.5rem;">Sign in to your account</p>
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label class="input-label">Email Address</label>
+                    <input type="email" id="email" class="input-field" required placeholder="name@example.com">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Password</label>
+                    <input type="password" id="password" class="input-field" required placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn btn-primary full-width" style="margin-bottom: 1.5rem;">
+                    Sign In
+                </button>
+
+                <div style="text-align: center;">
+                    <p style="color: var(--color-text-secondary); font-size: 0.9rem;">
+                        Don't have an account? <a href="signup.html" class="auth-link">Sign up</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

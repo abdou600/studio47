@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About & Privacy | Studio47</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="container flex-center" style="justify-content: space-between;">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <img src="assets/images/logo.svg" alt="Studio47 Logo" style="height: 50px; width: auto;">
+            </div>
+            <nav>
+                <button class="btn btn-secondary" onclick="window.location.href='index.html'">
+                    Back to Studio
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 4rem 1rem; max-width: 900px;">
+        <!-- Header -->
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem; line-height: 1.1;">
+                Redefining Fashion Photography
+            </h1>
+            <p style="color: var(--color-text-secondary); font-size: 1.25rem;">
+                Where Artificial Intelligence meets High Fashion.
+            </p>
+        </div>
+
+        <!-- Section 1: The Technology -->
+        <section style="margin-bottom: 4rem;">
+            <div class="glass-panel" style="padding: 2rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="feature-icon" style="margin-bottom: 0;"><i data-lucide="cpu"></i></div>
+                    <h2 style="margin: 0;">Our Technology</h2>
+                </div>
+                <p style="margin-bottom: 1.5rem;">
+                    Studio47 is built on <strong>Nano Banana Pro</strong>, a cutting-edge generative AI model fine-tuned
+                    specifically for garment texture retention and photorealistic lighting. Unlike generic image
+                    generators, our system understands the physics of fabric.
+                </p>
+                <div class="grid-cols-2">
+                    <div>
+                        <h3 style="font-size: 1.1rem; color: var(--color-text-primary); margin-bottom: 0.5rem;">Input
+                            Analysis</h3>
+                        <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                            We analyze your flat-lay garment photos to extract texture maps, stitching details, and
+                            material properties.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.1rem; color: var(--color-text-primary); margin-bottom: 0.5rem;">Virtual
+                            Drape</h3>
+                        <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                            The AI virtually "drapes" the extracted garment onto a generated model pose, respecting
+                            gravity and tension.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Privacy -->
+        <section style="margin-bottom: 4rem;" id="privacy">
+            <div class="glass-panel" style="padding: 2rem; border-color: hsla(var(--color-accent-primary), 0.3);">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="feature-icon" style="margin-bottom: 0;"><i data-lucide="shield-check"></i></div>
+                    <h2 style="margin: 0;">Privacy & Security</h2>
+                </div>
+                <p style="margin-bottom: 1.5rem;">
+                    We believe your creative assets are your intellectual property. Our platform is designed with a
+                    "Privacy First" architecture.
+                </p>
+
+                <ul style="list-style: none; padding: 0;">
+                    <li style="display: flex; gap: 10px; margin-bottom: 1rem;">
+                        <i data-lucide="check-circle" size="20"
+                            style="color: var(--color-accent-primary); flex-shrink: 0;"></i>
+                        <div>
+                            <strong style="color: var(--color-text-primary);">Encrypted Storage</strong>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary); margin-top: 0.25rem;">
+                                All user uploads (selfies and garments) are encrypted at rest and in transit.
+                            </p>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; margin-bottom: 1rem;">
+                        <i data-lucide="check-circle" size="20"
+                            style="color: var(--color-accent-primary); flex-shrink: 0;"></i>
+                        <div>
+                            <strong style="color: var(--color-text-primary);">Detailed Usage Logs (Admin)</strong>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary); margin-top: 0.25rem;">
+                                Admins have access to detailed generation logs to ensure platform safety, but cannot
+                                view private user passwords.
+                            </p>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px;">
+                        <i data-lucide="check-circle" size="20"
+                            style="color: var(--color-accent-primary); flex-shrink: 0;"></i>
+                        <div>
+                            <strong style="color: var(--color-text-primary);">Zero Data Sharing</strong>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary); margin-top: 0.25rem;">
+                                We do not sell your data or use your private generations to train public models without
+                                consent.
+                            </p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <div style="text-align: center;">
+            <p style="margin-bottom: 2rem; color: var(--color-text-secondary);">Ready to experience the future?</p>
+            <button class="btn btn-primary" onclick="window.location.href='index.html'">
+                Enter Studio <i data-lucide="arrow-right" style="margin-left: 8px;"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <footer style="padding: 2rem 0; border-top: 1px solid hsla(var(--color-border), 0.5); margin-top: auto;">
+        <div class="container" style="text-align: center; color: var(--color-text-tertiary); font-size: 0.875rem;">
+            &copy; 2024 Studio47. All rights reserved.
+            <a href="about.html"
+                style="color: var(--color-text-secondary); text-decoration: none; margin-left: 10px;">About &
+                Privacy</a>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio47 | Virtual Fashion Photography</title>
+    <meta name="description"
+        content="AI-powered virtual fashion photography studio. Generate professional model images from garment photos.">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <header class="app-header">
+        <div class="container flex-center" style="justify-content: space-between;">
+            <div class="logo" onclick="goHome()" style="cursor: pointer;">
+                <img src="assets/images/logo.svg" alt="Studio47 Logo" style="height: 50px; width: auto;">
+            </div>
+            <nav>
+                <button class="btn btn-secondary">
+                    <i data-lucide="github" style="margin-right: 8px;"></i> GitHub
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="container">
+            <!-- Hero / Introduction (Temporary placeholder until UI components are built) -->
+            <!-- Landing Page Content -->
+            <div id="landing-page">
+                <!-- Hero -->
+                <section class="hero-section animate-fade-in">
+                    <div class="hero-content">
+                        <div
+                            style="display: inline-block; padding: 6px 12px; background: hsla(var(--color-accent-primary), 0.1); border: 1px solid hsla(var(--color-accent-primary), 0.3); border-radius: 20px; color: hsl(var(--color-accent-primary)); font-size: 0.8rem; margin-bottom: 1.5rem; font-weight: 600;">
+                            ✨ Now running on Nano Banana Pro
+                        </div>
+                        <h1 class="hero-title">
+                            Digital Fashion,<br>Reimagined.
+                        </h1>
+                        <p class="hero-subtitle">
+                            Transform flat garment photos into professional editorial campaigns in seconds. No models,
+                            no photographers—just AI.
+                        </p>
+                        <div class="flex-center" style="justify-content: flex-start; gap: 1rem;">
+                            <button class="btn btn-primary" onclick="enterWorkspace()"
+                                style="padding: 1rem 2rem; font-size: 1.1rem;">
+                                Start Creating <i data-lucide="arrow-right" style="margin-left: 8px;"></i>
+                            </button>
+                            <button class="btn btn-secondary"
+                                onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Showcase Grid -->
+                <section class="showcase-section">
+                    <div class="container text-center mb-4">
+                        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Made with Studio47</h2>
+                    </div>
+                    <div class="showcase-grid">
+                        <div class="showcase-item">
+                            <img src="assets/images/showcase_neo.png" alt="Neo Streetwear">
+                            <div class="showcase-overlay">Neo-Streetwear</div>
+                        </div>
+                        <div class="showcase-item">
+                            <img src="assets/images/showcase_studio.png" alt="Studio Editorial">
+                            <div class="showcase-overlay">Studio Minimal</div>
+                        </div>
+                        <div class="showcase-item">
+                            <img src="assets/images/showcase_avant.png" alt="Avant Garde">
+                            <div class="showcase-overlay">Avant-Garde</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Features -->
+                <section id="features" class="features-section">
+                    <div style="text-align: center; margin-bottom: 3rem;">
+                        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Professional Grade AI</h2>
+                        <p style="color: var(--color-text-secondary);">Everything you need for your virtual studio.</p>
+                    </div>
+                    <div class="grid-3">
+                        <div class="feature-card animate-fade-in delay-1">
+                            <div class="feature-icon"><i data-lucide="zap"></i></div>
+                            <h3 class="feature-title">Instant Generation</h3>
+                            <p class="feature-desc">Powered by Google Nano Banana Pro for lightning-fast, photorealistic
+                                results.</p>
+                        </div>
+                        <div class="feature-card animate-fade-in delay-2">
+                            <div class="feature-icon"><i data-lucide="aperture"></i></div>
+                            <h3 class="feature-title">4K Ultra-Res</h3>
+                            <p class="feature-desc">Export your campaigns in 4K resolution, ready for print and digital
+                                billboards.</p>
+                        </div>
+                        <div class="feature-card animate-fade-in delay-3">
+                            <div class="feature-icon"><i data-lucide="layers"></i></div>
+                            <h3 class="feature-title">Neo-Style Branding</h3>
+                            <p class="feature-desc">Integrate your logo with our exclusive "Neo Glow" effect for
+                                futuristic brand presence.</p>
+                        </div>
+                        <div class="feature-card animate-fade-in delay-3">
+                            <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+                            <h3 class="feature-title">Private & Secure</h3>
+                            <p class="feature-desc">Your data is yours. We use enterprise-grade encryption and never
+                                share your assets.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- How it Works -->
+                <section class="steps-section">
+                    <h2 style="font-size: 2rem; margin-bottom: 3rem; text-align: center;">How It Works</h2>
+                    <div class="grid-3">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <i data-lucide="upload-cloud" size="32"
+                                style="margin-bottom: 1rem; color: var(--color-text-secondary);"></i>
+                            <h4 style="margin-bottom: 0.5rem;">Upload Assets</h4>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">Upload your garment photo
+                                and a user selfie.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <i data-lucide="sliders" size="32"
+                                style="margin-bottom: 1rem; color: var(--color-text-secondary);"></i>
+                            <h4 style="margin-bottom: 0.5rem;">Customize</h4>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">Select your lighting,
+                                background, and aspect ratio.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <i data-lucide="download" size="32"
+                                style="margin-bottom: 1rem; color: var(--color-text-secondary);"></i>
+                            <h4 style="margin-bottom: 0.5rem;">Generate</h4>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">Download your professional
+                                studio image in seconds.</p>
+                        </div>
+                    </div>
+
+                    <div class="container text-center animate-fade-in delay-2" style="margin-top: 4rem;">
+                        <img src="assets/images/hero_diagram.png?v=4"
+                            style="max-width: 100%; height: auto; max-height: 600px; border-radius: var(--radius-md); box-shadow: var(--shadow-glow);"
+                            alt="Studio47 Process Diagram">
+                    </div>
+                </section>
+            </div>
+
+            <!-- App Container (Will be populated by JS) -->
+            <div id="app-container" style="display: none;">
+                <!-- Removed glass-panel class as it's efficient to be container -->
+                <div class="workspace-grid">
+                    <!-- Left: Control Panel -->
+                    <aside class="glass-panel animate-fade-in delay-1" style="padding: var(--space-lg);">
+                        <h2 class="section-title">
+                            <i data-lucide="upload-cloud"></i> Upload Assets
+                        </h2>
+
+                        <div class="upload-grid">
+                            <!-- User Image -->
+                            <div class="upload-zone" id="zone-user" onclick="triggerUpload('user')">
+                                <input type="file" id="input-user" hidden accept="image/*">
+                                <i data-lucide="user" size="32" color="var(--color-text-tertiary)"></i>
+                                <span class="upload-label">User Selfie</span>
+                            </div>
+
+                            <!-- Garment Image -->
+                            <div class="upload-zone" id="zone-garment" onclick="triggerUpload('garment')">
+                                <input type="file" id="input-garment" hidden accept="image/*">
+                                <i data-lucide="shirt" size="32" color="var(--color-text-tertiary)"></i>
+                                <span class="upload-label">Garment</span>
+                            </div>
+
+                            <!-- Brand Logo (Optional) -->
+                            <div class="upload-zone" id="zone-logo" onclick="triggerUpload('logo')"
+                                style="border-style: dashed; opacity: 0.8;">
+                                <input type="file" id="input-logo" hidden accept="image/*">
+                                <i data-lucide="award" size="32" color="var(--color-text-tertiary)"></i>
+                                <span class="upload-label">Brand Logo (Optional)</span>
+                            </div>
+                        </div>
+
+                        <h2 class="section-title">
+                            <i data-lucide="sliders"></i> Settings
+                        </h2>
+
+                        <div class="config-group">
+                            <label class="config-label">Lighting Setup</label>
+                            <div class="option-grid">
+                                <button class="option-btn active"
+                                    onclick="selectOption(this, 'lighting')">Studio</button>
+                                <button class="option-btn" onclick="selectOption(this, 'lighting')">Softbox</button>
+                                <button class="option-btn" onclick="selectOption(this, 'lighting')">Dramatic</button>
+                            </div>
+                        </div>
+
+                        <!-- Model Generator -->
+                        <div class="config-group">
+                            <label class="config-label">AI Model</label>
+                            <div class="option-grid">
+                                <button class="option-btn active" onclick="selectOption(this, 'model')">Nano Banana
+                                    Pro</button>
+                                <button class="option-btn" onclick="selectOption(this, 'model')">Nano Banana</button>
+                                <button class="option-btn" onclick="selectOption(this, 'model')">Gemini 2.5</button>
+                            </div>
+                        </div>
+
+                        <div class="config-group">
+                            <label class="config-label">Image Size (Pro Only)</label>
+                            <div class="option-grid">
+                                <button class="option-btn" onclick="selectOption(this, 'size')">1k</button>
+                                <button class="option-btn active" onclick="selectOption(this, 'size')">2k</button>
+                                <button class="option-btn" onclick="selectOption(this, 'size')">4k</button>
+                            </div>
+                        </div>
+
+                        <div class="config-group">
+                            <label class="config-label">Aspect Ratio</label>
+                            <div class="option-grid" style="grid-template-columns: repeat(4, 1fr);">
+                                <button class="option-btn" onclick="selectOption(this, 'ratio')">1:1</button>
+                                <button class="option-btn" onclick="selectOption(this, 'ratio')">9:16</button>
+                                <button class="option-btn active" onclick="selectOption(this, 'ratio')">4:5</button>
+                                <button class="option-btn" onclick="selectOption(this, 'ratio')">16:9</button>
+                            </div>
+                        </div>
+
+                        <div class="config-group">
+                            <label class="config-label">Background Style</label>
+                            <div class="option-grid">
+                                <button class="option-btn active" onclick="selectOption(this, 'bg')">Simple</button>
+                                <button class="option-btn" onclick="selectOption(this, 'bg')">Luxury</button>
+                                <button class="option-btn" onclick="selectOption(this, 'bg')">Urban</button>
+                            </div>
+                        </div>
+
+                        <button id="btn-generate" class="btn btn-primary full-width" onclick="handleGenerate()">
+                            Generate Image
+                        </button>
+                    </aside>
+
+                    <section style="display: flex; flex-direction: column; gap: var(--space-md);">
+                        <div class="glass-panel animate-fade-in delay-2" style="padding: var(--space-md); flex: 1;">
+                            <div class="canvas-area" id="result-canvas">
+                                <div class="placeholder-msg">
+                                    <i data-lucide="image" size="48"
+                                        style="margin-bottom: var(--space-md); opacity: 0.5;"></i>
+                                    <p>Generated studio image will appear here.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- History Panel -->
+                        <div class="glass-panel animate-fade-in delay-3"
+                            style="padding: var(--space-md); min-height: 150px;">
+                            <h3 style="margin-bottom: 10px; font-size: 0.9rem; color: var(--color-text-secondary);">
+                                History</h3>
+                            <div id="history-grid"
+                                style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px;">
+                                <p style="font-size: 0.8rem; color: var(--color-text-tertiary);">No history yet.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer style="padding: 2rem 0; border-top: 1px solid hsla(var(--color-border), 0.5); margin-top: auto;">
+        <div class="container" style="text-align: center; color: var(--color-text-tertiary); font-size: 0.875rem;">
+            &copy; 2024 Studio47. All rights reserved. <a href="about.html"
+                style="color: var(--color-text-secondary); text-decoration: none; margin-left: 10px;">About &
+                Privacy</a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/bg-animation.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

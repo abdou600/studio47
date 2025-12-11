@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Studio47</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="container flex-center" style="justify-content: space-between;">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <img src="assets/images/logo.svg" alt="Studio47 Logo" style="height: 40px; width: auto;">
+            </div>
+            <nav style="display: flex; gap: 10px;">
+                <button class="btn btn-secondary" onclick="window.location.href='index.html'">
+                    <i data-lucide="arrow-left" style="margin-right: 8px;"></i> Back to Studio
+                </button>
+                <button class="btn btn-secondary" onclick="Auth.logout()">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="container flex-center" style="min-height: 60vh;">
+            <div class="glass-panel animate-fade-in" style="width: 100%; max-width: 500px; padding: var(--space-xl);">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="width: 80px; height: 80px; background: var(--color-accent-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem; font-weight: bold; color: white;"
+                        id="avatar-initial">
+                        U
+                    </div>
+                    <h1 id="profile-name" style="font-size: 1.5rem;">User Name</h1>
+                    <p id="profile-email" style="color: var(--color-text-tertiary);">user@example.com</p>
+                </div>
+
+                <form id="profile-form" onsubmit="handleUpdateProfile(event)">
+                    <h3 class="section-title" style="font-size: 1rem;"><i data-lucide="user"></i> Basic Info</h3>
+
+                    <div class="input-group">
+                        <label class="input-label">Full Name</label>
+                        <input type="text" id="edit-name" class="input-field" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Email Address</label>
+                        <input type="email" id="edit-email" class="input-field" required>
+                    </div>
+
+                    <h3 class="section-title" style="font-size: 1rem; margin-top: 2rem;"><i data-lucide="key"></i> API
+                        Configuration</h3>
+                    <div class="input-group">
+                        <label class="input-label">Custom API Key</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="api-key-display" class="input-field" readonly
+                                value="No custom key assigned"
+                                style="color: var(--color-text-tertiary); background: hsla(240, 5%, 5%, 0.5);">
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--color-text-tertiary); margin-top: 5px;">
+                            Contact admin to upgrade your plan and get a dedicated key.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary full-width" style="margin-top: 1rem;">
+                        Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/auth.js"></script>
+    <script>
+        lucide.createIcons();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!window.Auth) return;
+            const user = Auth.checkAuth();
+            if (!user) return;
+
+            // Populate Data
+            document.getElementById('profile-name').innerText = user.name;
+            document.getElementById('profile-email').innerText = user.email;
+            document.getElementById('avatar-initial').innerText = user.name.charAt(0).toUpperCase();
+
+            document.getElementById('edit-name').value = user.name;
+            document.getElementById('edit-email').value = user.email;
+
+            if (user.customApiKey) {
+                const keyInput = document.getElementById('api-key-display');
+                keyInput.value = user.customApiKey;
+                keyInput.style.color = 'var(--color-accent-primary)';
+                keyInput.type = 'password'; // Mask it initially? Or text. Let's keep text for now or password with toggle.
+                // For simplicity, let's just show masked version logic or just the key if it's theirs.
+                keyInput.type = 'text';
+            }
+        });
+
+        function handleUpdateProfile(e) {
+            e.preventDefault();
+            const newName = document.getElementById('edit-name').value;
+            const newEmail = document.getElementById('edit-email').value;
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = 'Saving...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const success = Auth.updateProfile(newName, newEmail);
+                if (success) {
+                    alert('Profile updated successfully!');
+                    window.location.reload();
+                } else {
+                    alert('Failed to update profile.');
+                }
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }, 800);
+        }
+    </script>
+</body>
+
+</html>
